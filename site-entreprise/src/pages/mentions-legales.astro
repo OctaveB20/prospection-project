@@ -1,0 +1,22 @@
+---
+import PageLegale from '../components/PageLegale.astro';
+import { ENTREPRISE } from '../data/site';
+import { avecPlaceholders as p } from '../lib/texte';
+---
+<PageLegale titre="Mentions légales" description="Mentions légales du site Next On The Web.">
+  <h2>Éditeur du site</h2>
+  <p>
+    {ENTREPRISE.nom}, entreprise individuelle de {ENTREPRISE.fondateur} <span class="placeholder">[nom complet]</span><br />
+    {ENTREPRISE.statut}<br />
+    SIRET : <span set:html={p(ENTREPRISE.siret)} /><br />
+    Adresse : <span set:html={p(ENTREPRISE.adresse)} /><br />
+    Email : <span set:html={p(ENTREPRISE.email)} /> · Téléphone : <span set:html={p(ENTREPRISE.telephone)} />
+  </p>
+  <p>Responsable de la publication : {ENTREPRISE.fondateur} <span class="placeholder">[nom complet]</span>.</p>
+  <h2>Hébergement</h2>
+  <p>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis · <a href="https://www.cloudflare.com">cloudflare.com</a></p>
+  <h2>TVA</h2>
+  <p><span set:html={p(ENTREPRISE.tva)} /></p>
+  <h2>Cookies</h2>
+  <p>Ce site ne dépose aucun cookie. Les polices sont hébergées avec le site, aucun service tiers de suivi n'est utilisé.</p>
+</PageLegale>

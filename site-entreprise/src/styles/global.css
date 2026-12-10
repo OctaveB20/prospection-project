@@ -1,0 +1,86 @@
+/* Identité Next On The Web : sobre et technologique, beaucoup de blanc, cartes arrondies. */
+:root {
+  --bleu: #1640D6;
+  --bleu-fonce: #1033B0;
+  --marine: #0B1B3F;
+  --glacier: #E8EEFF;
+  --blanc: #FFFFFF;
+  --ardoise: #374151;
+  --ardoise-2: #4B5563;
+  --bordure: #DCE3F2;
+  --bleu-clair: #9DB4FF;
+  --sur-marine: #C9D4F2;
+  --titre: 'Space Grotesk', system-ui, sans-serif;
+  --texte: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --rayon: 16px;
+  --rayon-l: 20px;
+  --ombre: 0 1px 2px rgba(11, 27, 63, .05), 0 8px 24px rgba(11, 27, 63, .06);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --gouttiere: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; background: var(--blanc); color: var(--ardoise);
+  font-family: var(--texte); font-size: 1.0625rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--titre); color: var(--marine); line-height: 1.1; margin: 0 0 .5em; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 6.4vw, 4.1rem); font-weight: 700; }
+h2 { font-size: clamp(1.8rem, 4.2vw, 2.7rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--bleu); text-underline-offset: .2em; }
+img { max-width: 100%; height: auto; display: block; }
+strong { color: var(--marine); }
+
+.conteneur { width: min(1140px, 100% - 2 * var(--gouttiere)); margin-inline: auto; }
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section--glacier { background: var(--glacier); }
+.section--marine { background: var(--marine); color: var(--sur-marine); }
+.section--marine h2, .section--marine h3, .section--marine strong { color: #fff; }
+.surtitre { display: inline-block; font-family: var(--titre); font-weight: 500; font-size: .9rem; color: var(--bleu); margin-bottom: .8rem; }
+.section--marine .surtitre { color: var(--bleu-clair); }
+.intro { font-size: 1.12rem; max-width: 62ch; color: var(--ardoise-2); }
+.section--marine .intro { color: var(--sur-marine); }
+.centre { text-align: center; margin-inline: auto; }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 52px; padding: .85em 1.5em; border-radius: 12px;
+  background: var(--bleu); color: #fff; border: 2px solid var(--bleu);
+  font: 600 1rem/1.2 var(--texte); text-decoration: none; cursor: pointer; touch-action: manipulation;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);
+}
+.bouton:hover { background: var(--bleu-fonce); border-color: var(--bleu-fonce); }
+.bouton:active { transform: scale(.98); }
+.bouton--clair { background: #fff; color: var(--bleu); border-color: var(--bordure); }
+.bouton--clair:hover { background: var(--glacier); border-color: var(--glacier); }
+.bouton--blanc { background: #fff; color: var(--marine); border-color: #fff; }
+.bouton--blanc:hover { background: var(--glacier); border-color: var(--glacier); }
+:focus-visible { outline: 3px solid var(--bleu-clair); outline-offset: 3px; border-radius: 6px; }
+
+.carte { background: #fff; border: 1px solid var(--bordure); border-radius: var(--rayon-l); padding: 24px; }
+.grille { display: grid; gap: 20px; }
+.grille--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.grille--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+
+/* Coches rondes bleues */
+.coches { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.coches li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
+.coches li::before {
+  content: ''; width: 24px; height: 24px; border-radius: 50%; margin-top: 1px;
+  background: var(--bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.coches--non li::before { background: var(--bordure) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+.chiffre { font-family: var(--titre); font-weight: 700; color: var(--bleu); letter-spacing: -.03em; line-height: 1; }
+.source { font-size: .85rem; color: var(--ardoise-2); }
+.source a { color: inherit; }
+.placeholder { background: #FFF4D6; color: #6B4E00; padding: 0 .3em; border-radius: 4px; font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

@@ -1,0 +1,62 @@
+---
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import '@fontsource-variable/inter/wght.css';
+import '../styles/global.css';
+import EnTete from '../components/EnTete.astro';
+import PiedDePage from '../components/PiedDePage.astro';
+import { ENTREPRISE } from '../data/site';
+
+interface Props {
+  titre: string;
+  description: string;
+  /** Pages légales et de confirmation : non indexées */
+  noindex?: boolean;
+}
+const { titre, description, noindex = false } = Astro.props;
+const canonique = new URL(Astro.url.pathname, Astro.site);
+const titreComplet = titre.includes(ENTREPRISE.nom) ? titre : `${titre} · ${ENTREPRISE.nom}`;
+
+// schema.org : pas de champ inventé (téléphone, adresse et SIRET ajoutés quand ils existent).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: ENTREPRISE.nom,
+  description: `${ENTREPRISE.baseline} à Paris.`,
+  url: Astro.site?.href,
+  areaServed: { '@type': 'City', name: 'Paris' },
+  knowsLanguage: 'fr',
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#1640D6" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={ENTREPRISE.nom} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="sr lien-evitement" href="#contenu">Aller au contenu</a>
+    <EnTete />
+    <main id="contenu">
+      <slot />
+    </main>
+    <PiedDePage />
+  </body>
+</html>
+
+<style is:global>
+  .lien-evitement:focus { position: fixed; left: 12px; top: 12px; width: auto; height: auto; clip: auto; z-index: 99; background: #fff; padding: 10px 14px; border-radius: 8px; }
+</style>

@@ -1,0 +1,22 @@
+---
+import { avecPlaceholders } from '../lib/texte';
+interface Props { questions: readonly { q: string; r: string }[] }
+const { questions } = Astro.props;
+---
+<div class="faq">
+  {questions.map((x) => (
+    <details>
+      <summary>{x.q}</summary>
+      <p set:html={avecPlaceholders(x.r)} />
+    </details>
+  ))}
+</div>
+<style>
+  .faq { display: grid; gap: 12px; max-width: 780px; margin-inline: auto; text-align: left; }
+  details { background: #fff; border: 1px solid var(--bordure); border-radius: var(--rayon); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; padding: 14px 20px; font-weight: 600; color: var(--marine); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--glacier); color: var(--bleu); display: grid; place-items: center; font: 700 1.2rem/1 var(--titre); transition: transform .25s var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0; padding: 0 20px 18px; color: var(--ardoise); }
+</style>

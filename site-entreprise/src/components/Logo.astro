@@ -1,0 +1,22 @@
+---
+// Logo Next On The Web : N dont la dernière branche devient une flèche montante.
+interface Props { inverse?: boolean; taille?: number }
+const { inverse = false, taille = 36 } = Astro.props;
+---
+<span class:list={['logo', { 'logo--inverse': inverse }]}>
+  <svg viewBox="0 0 64 64" width={taille} height={taille} aria-hidden="true">
+    <rect width="64" height="64" rx="16" fill={inverse ? '#FFFFFF' : '#1640D6'} />
+    <path d="M20 46V20L44 46V19" fill="none" stroke={inverse ? '#1640D6' : '#FFFFFF'} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M37 26L44 19L51 26" fill="none" stroke={inverse ? '#1640D6' : '#FFFFFF'} stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="logo__mot"><b>Next</b> On The Web</span>
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo svg { flex: none; }
+  .logo__mot { font-family: var(--titre); font-weight: 500; font-size: 1.22rem; letter-spacing: -.02em; color: var(--bleu); white-space: nowrap; }
+  .logo__mot b { font-weight: 700; color: var(--marine); }
+  .logo--inverse .logo__mot { color: var(--bleu-clair); }
+  .logo--inverse .logo__mot b { color: #fff; }
+</style>

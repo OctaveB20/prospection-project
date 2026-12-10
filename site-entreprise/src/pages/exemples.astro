@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Exemples from '../components/Exemples.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+---
+<Base
+  titre="Exemples de sites par métier"
+  description="Démos types de sites vitrines pour fleuriste, caviste, artisan, restaurant et coiffeur à Paris. Ouvrez-les sur votre téléphone."
+>
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Exemples</p>
+      <h1>Des sites construits pour chaque métier</h1>
+      <p class="intro">Ce sont des démos types, avec des commerces fictifs. Ouvrez-les sur votre téléphone : c'est là que vos clients les verront. Votre première version sera faite avec vos propres horaires, services et avis.</p>
+      <div class="exemples-page"><Exemples /></div>
+      <p class="note">Chaque démo propose trois styles visuels (en bas à droite de la page) : votre site peut prendre celui qui vous ressemble.</p>
+    </div>
+  </section>
+  <CtaFinal titre="Et votre commerce ?" />
+</Base>
+<style>
+  .exemples-page { margin-top: 36px; }
+  .note { margin-top: 24px; color: var(--ardoise-2); font-size: .95rem; }
+</style>

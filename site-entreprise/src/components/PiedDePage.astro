@@ -1,0 +1,50 @@
+---
+import Logo from './Logo.astro';
+import { ENTREPRISE, METIERS } from '../data/site';
+import { avecPlaceholders } from '../lib/texte';
+const annee = new Date().getFullYear();
+---
+<footer class="pied">
+  <div class="conteneur pied__grille">
+    <div>
+      <Logo inverse />
+      <p class="pied__baseline">{ENTREPRISE.baseline}, à {ENTREPRISE.ville}.</p>
+      <p>Téléphone : <span set:html={avecPlaceholders(ENTREPRISE.telephone)} /><br />Email : <span set:html={avecPlaceholders(ENTREPRISE.email)} /></p>
+    </div>
+    <nav aria-label="Offre">
+      <p class="pied__titre">L'offre</p>
+      <a href="/tarifs">Tarifs</a>
+      <a href="/exemples">Exemples de sites</a>
+      <a href="/contact">Ma version gratuite</a>
+    </nav>
+    <nav aria-label="Métiers">
+      <p class="pied__titre">Métiers</p>
+      {METIERS.map((m) => <a href={`/${m.slug}`}>{m.nom}</a>)}
+    </nav>
+    <nav aria-label="Informations légales">
+      <p class="pied__titre">Informations</p>
+      <a href="/mentions-legales">Mentions légales</a>
+      <a href="/confidentialite">Confidentialité</a>
+      <a href="/cgv">CGV</a>
+    </nav>
+  </div>
+  <div class="conteneur pied__bas">
+    <p>© {annee} {ENTREPRISE.nom} · SIRET <span set:html={avecPlaceholders(ENTREPRISE.siret)} /> · Site sans cookies</p>
+    <p>Vous avez reçu un message de notre part et ne souhaitez plus être contacté ? Répondez simplement « STOP », ou <a href="/confidentialite#desinscription">consultez la page désinscription</a>.</p>
+  </div>
+</footer>
+
+<style>
+  .pied { background: var(--marine); color: var(--sur-marine); padding: 64px 0 28px; font-size: .95rem; }
+  .pied a { color: #fff; text-decoration: none; }
+  .pied a:hover { text-decoration: underline; }
+  .pied__grille { display: grid; gap: 32px; grid-template-columns: 1.4fr repeat(3, 1fr); }
+  .pied__grille nav { display: grid; align-content: start; gap: 4px; }
+  .pied__grille nav a { min-height: 36px; display: flex; align-items: center; }
+  .pied__titre { font-family: var(--titre); color: #fff; font-weight: 700; margin-bottom: .4em; }
+  .pied__baseline { margin-top: 16px; }
+  .pied__bas { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(201, 212, 242, .2); font-size: .85rem; }
+  .pied__bas p { margin: 0 0 .5em; }
+  .pied__bas a { text-decoration: underline; }
+  @media (max-width: 860px) { .pied__grille { grid-template-columns: 1fr 1fr; } .pied__grille > div:first-child { grid-column: 1 / -1; } }
+</style>

@@ -1,0 +1,101 @@
+---
+// « Combien de clients pour rembourser votre site ? » = prix ÷ (panier moyen × marge).
+import { CALCUL_METIERS, FORMULES } from '../data/site';
+interface Props { metier?: string }
+const { metier = 'artisan' } = Astro.props;
+const defaut = CALCUL_METIERS.find((m) => m.id === metier) ?? CALCUL_METIERS[0];
+const prixFormules = Object.fromEntries(FORMULES.map((f) => [f.id, { annuel: f.annuel.premiere, mensuel: f.mensuel * 12 }]));
+---
+<div class="calc" data-metiers={JSON.stringify(CALCUL_METIERS)} data-prix={JSON.stringify(prixFormules)}>
+  <form class="calc__form" onsubmit="return false">
+    <label>Votre métier
+      <select name="metier">
+        {CALCUL_METIERS.map((m) => <option value={m.id} selected={m.id === defaut.id}>{m.nom}</option>)}
+      </select>
+    </label>
+    <div class="calc__ligne">
+      <label>Formule
+        <select name="formule">
+          {FORMULES.map((f) => <option value={f.id} selected={f.id === 'plus'}>{f.nom}</option>)}
+        </select>
+      </label>
+      <label>Paiement
+        <select name="paiement">
+          <option value="annuel">Annuel</option>
+          <option value="mensuel">Mensuel</option>
+        </select>
+      </label>
+    </div>
+    <div class="calc__ligne">
+      <label>Panier moyen d'un client
+        <span class="calc__champ"><input name="panier" type="number" inputmode="decimal" min="1" step="1" value={defaut.panier} /><span>€</span></span>
+      </label>
+      <label>Votre marge
+        <span class="calc__champ"><input name="marge" type="number" inputmode="decimal" min="1" max="100" step="1" value={defaut.marge} /><span>%</span></span>
+      </label>
+    </div>
+    <p class="calc__aide">Panier et marge sont pré-remplis avec des estimations : remplacez-les par vos chiffres.</p>
+  </form>
+  <div class="calc__resultat" aria-live="polite">
+    <p class="calc__titre">Pour rembourser votre site la 1<sup>re</sup> année, il suffit de</p>
+    <p class="calc__chiffre"><span class="chiffre" data-clients>8</span> <span>nouveaux clients sur l'année</span></p>
+    <p class="calc__detail">soit <strong data-par-mois>moins de 1</strong> par mois</p>
+    <p class="calc__formule" data-formule></p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.calc').forEach(function (calc) {
+      var metiers = JSON.parse(calc.getAttribute('data-metiers'));
+      var prix = JSON.parse(calc.getAttribute('data-prix'));
+      var f = calc.querySelector('form');
+      var nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+      var majDefauts = function () {
+        var m = metiers.filter(function (x) { return x.id === f.metier.value; })[0];
+        if (m) { f.panier.value = m.panier; f.marge.value = m.marge; }
+      };
+      var calculer = function () {
+        var total = prix[f.formule.value][f.paiement.value];
+        var gain = parseFloat(f.panier.value) * parseFloat(f.marge.value) / 100;
+        var ok = gain > 0;
+        var clients = ok ? Math.ceil(total / gain) : null;
+        calc.querySelector('[data-clients]').textContent = ok ? clients : '–';
+        var mois = ok ? clients / 12 : 0;
+        calc.querySelector('[data-par-mois]').textContent = !ok ? '–' : mois < 1 ? 'moins de 1' : 'environ ' + nf.format(Math.round(mois * 10) / 10);
+        calc.querySelector('[data-formule]').textContent = ok
+          ? nf.format(total) + ' € ÷ (' + nf.format(f.panier.value) + ' € × ' + nf.format(f.marge.value) + ' %) = ' + nf.format(total / gain)
+          : 'Indiquez un panier et une marge.';
+      };
+      f.metier.addEventListener('change', function () { majDefauts(); calculer(); });
+      f.addEventListener('input', calculer);
+      calculer();
+    });
+  })();
+</script>
+
+<style>
+  .calc { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; text-align: left; }
+  .calc__form { display: grid; gap: 16px; background: #fff; border: 1px solid var(--bordure); border-radius: var(--rayon-l); padding: 24px; }
+  .calc__ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .calc label { display: grid; gap: 6px; font-weight: 600; color: var(--marine); font-size: .95rem; }
+  .calc select, .calc input {
+    width: 100%; min-width: 0; min-height: 50px; padding: 0 14px; border-radius: 12px;
+    border: 1.5px solid var(--bordure); background: #fff; color: var(--marine);
+    font: 500 max(16px, 1rem) var(--texte);
+  }
+  .calc select:focus, .calc input:focus { outline: none; border-color: var(--bleu); box-shadow: 0 0 0 4px rgba(22, 64, 214, .12); }
+  .calc__champ { position: relative; display: block; }
+  .calc__champ span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--ardoise-2); font-weight: 500; }
+  .calc__champ input { padding-right: 36px; }
+  .calc__aide { margin: 0; font-size: .88rem; color: var(--ardoise-2); }
+  .calc__resultat { background: var(--marine); color: var(--sur-marine); border-radius: var(--rayon-l); padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+  .calc__titre { margin: 0 0 10px; }
+  .calc__chiffre { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; color: #fff; font-weight: 600; }
+  .calc__chiffre .chiffre { font-size: clamp(4rem, 12vw, 5.5rem); color: #fff; }
+  .calc__detail { margin: 6px 0 18px; font-size: 1.1rem; }
+  .calc__detail strong { color: #fff; }
+  .calc__formule { margin: 0; font-size: .85rem; color: var(--bleu-clair); font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .calc__ligne { grid-template-columns: 1fr; } }
+</style>
