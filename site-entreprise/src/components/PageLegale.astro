@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { titre: string; description: string }
+const { titre, description } = Astro.props;
+---
+<Base titre={titre} description={description} noindex>
+  <section class="section">
+    <div class="conteneur legal">
+      <h1>{titre}</h1>
+      <slot />
+    </div>
+  </section>
+</Base>
+<style>
+  .legal { max-width: 760px; }
+  .legal :global(h2) { font-size: 1.4rem; margin-top: 1.8em; }
+</style>

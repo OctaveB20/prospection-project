@@ -22,21 +22,21 @@ Aucune clé API n'est nécessaire pour construire un site : toutes les données 
 ## 3. Sections disponibles
 | Clé | Contenu | Formules |
 |---|---|---|
-| `accueil` | Nom, accroche, boutons Appeler / Itinéraire, visuel | Base, Plus |
-| `apropos` | Présentation du commerce, points forts | Base, Plus |
-| `produits` | Produits / services | Base, Plus |
-| `tarifs` | Menu, carte ou grille de prix | Base, Plus |
-| `galerie` | Photos du commerçant (visuels génériques en démo) | Base, Plus |
-| `avis` | Note Google, nb d'avis, 2-3 avis, lien vers la fiche | Base, Plus |
-| `horaires` | Horaires de la semaine, jour courant surligné | Base, Plus |
-| `contact` | Téléphone, email, adresse, réseaux sociaux | Base, Plus |
-| `reservation` | Bouton Planity / Zenchef / TheFork (intégration, pas de recodage) | **Plus** |
-| `devis` | Formulaire de demande de devis | **Plus** |
-| `acces` | Carte OpenStreetMap (sans cookies) + lien itinéraire | **Plus** |
+| `accueil` | Nom, accroche, boutons Appeler / Itinéraire, visuel | toutes |
+| `apropos` | Présentation du commerce, points forts | toutes |
+| `produits` | Produits / services détaillés | Plus, Premium |
+| `tarifs` | Menu, carte ou grille de prix | module métier |
+| `galerie` | Photos du commerçant (visuels génériques en démo) | toutes |
+| `avis` | Note Google, nb d'avis, 2-3 avis, lien vers la fiche | toutes |
+| `horaires` | Horaires de la semaine, jour courant surligné | toutes |
+| `contact` | Téléphone, email, adresse, réseaux sociaux | toutes |
+| `reservation` | Bouton Planity / Zenchef / TheFork (intégration, pas de recodage) | module métier |
+| `devis` | Formulaire de demande de devis | module métier |
+| `acces` | Carte OpenStreetMap (sans cookies) + lien itinéraire | toutes |
 | `evenements` | Événements à venir (dégustations, ateliers, soirées) : les dates passées disparaissent seules, données schema.org Event pour Google ; inscription par billetterie externe, téléphone ou devis | à placer dans l'offre (voir offre-et-prix.md) |
-| *(à faire)* version anglaise | Pages en anglais + `hreflang` | **Plus** |
+| *(à faire)* version anglaise | Pages en anglais + `hreflang` | Plus, Premium |
 
-Offre : Base 350 €, Plus 450 €, maintenance 20 €/mois (`docs/offre-et-prix.md`). **Le build échoue si une config `base` active une section réservée à Plus.**
+Offre : Basique / Plus / Premium (`docs/offre-et-prix.md`). Modules métier (`tarifs`, `devis`, `reservation`) : 1 en Basique, 2 en Plus, tous en Premium ; galerie 15 / 30 / illimitée ; produits détaillés à partir de Plus. **Le build échoue si une config dépasse sa formule.**
 
 ## 3 bis. Styles visuels
 `theme.style` choisit l'un des trois styles, avec les couleurs de `theme` :

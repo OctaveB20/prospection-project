@@ -1,0 +1,22 @@
+---
+import { ETAPES } from '../data/site';
+---
+<ol class="etapes">
+  {ETAPES.map((e, i) => (
+    <li>
+      <span class="etapes__num chiffre">{i + 1}</span>
+      <h3>{e.titre}</h3>
+      <p>{e.texte}</p>
+    </li>
+  ))}
+</ol>
+<style>
+  .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(4, 1fr); counter-reset: none; }
+  .etapes li { position: relative; background: #fff; border: 1px solid var(--bordure); border-radius: var(--rayon-l); padding: 24px; }
+  .etapes__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--glacier); font-size: 1.4rem; margin-bottom: 16px; }
+  .etapes li:nth-child(2) { border: 2px solid var(--bleu); }
+  .etapes li:nth-child(2) .etapes__num { background: var(--bleu); color: #fff; }
+  .etapes p { margin: 0; color: var(--ardoise-2); }
+  @media (max-width: 960px) { .etapes { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .etapes { grid-template-columns: 1fr; } }
+</style>

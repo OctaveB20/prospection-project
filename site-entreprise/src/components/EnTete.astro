@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import { METIERS } from '../data/site';
+const ici = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="en-tete">
+  <div class="conteneur en-tete__ligne">
+    <a href="/" class="en-tete__logo" aria-label="Next On The Web, accueil"><Logo /></a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="/tarifs" aria-current={ici === '/tarifs' ? 'page' : undefined}>Tarifs</a>
+      <a href="/exemples" aria-current={ici === '/exemples' ? 'page' : undefined}>Exemples</a>
+      <details class="nav__metiers">
+        <summary>Métiers</summary>
+        <div class="nav__panneau">
+          {METIERS.map((m) => <a href={`/${m.slug}`}>{m.nom}<small>{m.exemples}</small></a>)}
+        </div>
+      </details>
+    </nav>
+    <a class="bouton en-tete__cta" href="/contact">Ma version gratuite</a>
+    <details class="menu-mobile">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="menu-mobile__panneau">
+        <a href="/tarifs">Tarifs</a>
+        <a href="/exemples">Exemples</a>
+        {METIERS.map((m) => <a href={`/${m.slug}`}>{m.nom}</a>)}
+        <a class="bouton" href="/contact">Demander ma version gratuite</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script is:inline>
+  // Ferme les menus déroulants au clic extérieur ou sur Échap.
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.en-tete details[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('.en-tete details[open]').forEach(function (d) { d.open = false; });
+  });
+</script>
+
+<style>
+  .en-tete { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, .92); backdrop-filter: saturate(1.5) blur(12px); -webkit-backdrop-filter: saturate(1.5) blur(12px); border-bottom: 1px solid var(--bordure); }
+  .en-tete__ligne { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+  .en-tete__logo { text-decoration: none; }
+  .nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .nav > a, .nav summary { padding: .55em .8em; border-radius: 10px; color: var(--marine); font-weight: 500; text-decoration: none; cursor: pointer; }
+  .nav > a:hover, .nav summary:hover, .nav > a[aria-current] { background: var(--glacier); }
+  .nav summary { list-style: none; display: flex; align-items: center; gap: .35em; }
+  .nav summary::-webkit-details-marker { display: none; }
+  .nav summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+  .nav__metiers { position: relative; }
+  .nav__panneau { position: absolute; top: calc(100% + 8px); left: 0; min-width: 260px; background: #fff; border: 1px solid var(--bordure); border-radius: 16px; padding: 8px; box-shadow: var(--ombre); }
+  .nav__panneau a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--marine); font-weight: 600; text-decoration: none; }
+  .nav__panneau a:hover { background: var(--glacier); }
+  .nav__panneau small { display: block; font-weight: 400; color: var(--ardoise-2); }
+  .en-tete__cta { min-height: 44px; padding: .6em 1.1em; font-size: .95rem; }
+
+  .menu-mobile { display: none; margin-left: auto; }
+  .menu-mobile summary { list-style: none; width: 48px; height: 48px; border-radius: 12px; background: var(--glacier); display: grid; place-content: center; gap: 5px; cursor: pointer; }
+  .menu-mobile summary::-webkit-details-marker { display: none; }
+  .menu-mobile summary span { display: block; width: 20px; height: 2px; background: var(--marine); border-radius: 2px; transition: transform .25s var(--ease), opacity .2s; }
+  .menu-mobile[open] summary span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-mobile[open] summary span:nth-child(2) { opacity: 0; }
+  .menu-mobile[open] summary span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu-mobile__panneau { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--bordure); padding: 8px var(--gouttiere) 20px; box-shadow: 0 20px 40px rgba(11, 27, 63, .1); display: grid; }
+  .menu-mobile__panneau a:not(.bouton) { display: flex; align-items: center; min-height: 52px; color: var(--marine); font: 600 1.1rem var(--titre); text-decoration: none; border-bottom: 1px solid var(--bordure); }
+  .menu-mobile__panneau .bouton { margin-top: 16px; }
+
+  @media (max-width: 880px) {
+    .nav, .en-tete__cta { display: none; }
+    .menu-mobile { display: block; }
+  }
+</style>

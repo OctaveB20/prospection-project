@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Formules from '../components/Formules.astro';
+import Calculateur from '../components/Calculateur.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { FORMULES, TABLEAU, HORS_OFFRE, DEJA_PAYE, FAQ_PRIX } from '../data/site';
+import { avecPlaceholders } from '../lib/texte';
+---
+<Base
+  titre="Tarifs : site vitrine dès 39 €/mois"
+  description="Trois formules de site vitrine pour commerces à Paris : Basique, Plus, Premium. Paiement annuel ou mensuel, à la mise en ligne. Première version gratuite."
+>
+  <section class="section haut">
+    <div class="conteneur centre">
+      <p class="surtitre">Tarifs</p>
+      <h1>Des prix clairs, payés à la mise en ligne</h1>
+      <p class="intro centre">Vous voyez d'abord une première version gratuite de votre site. Vous choisissez ensuite votre formule et votre façon de payer.</p>
+    </div>
+    <div class="conteneur"><Formules id="tarifs-formules" detail /></div>
+  </section>
+
+  <section class="section section--glacier" aria-labelledby="comparer">
+    <div class="conteneur">
+      <h2 id="comparer">Comparer les formules</h2>
+      <div class="tableau-defile">
+        <table class="tableau">
+          <thead>
+            <tr><th scope="col"><span class="sr">Fonction</span></th>{FORMULES.map((f) => <th scope="col">{f.nom}</th>)}</tr>
+          </thead>
+          <tbody>
+            {TABLEAU.map((l) => (
+              <tr>
+                <th scope="row">{l.libelle}</th>
+                {l.valeurs.map((v) => (
+                  <td>{v === true ? <span class="oui" role="img" aria-label="Inclus"></span> : v === false ? <span class="non" role="img" aria-label="Non inclus"></span> : v}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="hors">
+        <h3>Hors offre</h3>
+        <ul class="coches coches--non">{HORS_OFFRE.map((h) => <li>{h}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="deja">
+    <div class="conteneur">
+      <p class="surtitre">À comparer avec</p>
+      <h2 id="deja">Ce que vous payez peut-être déjà</h2>
+      <p class="intro">Le site Plus coûte 69 €/mois, et ne remplace pas Planity : il lui amène plus de clients.</p>
+      <div class="grille grille--3 deja">
+        {DEJA_PAYE.map((d) => (
+          <div class="carte">
+            <h3>{d.outil}</h3>
+            <p class="chiffre deja__prix">{d.prix}</p>
+            <p>Pour {d.ce}.</p>
+            <p class="source">Source : {d.url ? <a href={d.url} target="_blank" rel="noopener">{d.source}</a> : <span set:html={avecPlaceholders(d.source)} />}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--glacier" aria-labelledby="calcul">
+    <div class="conteneur">
+      <h2 id="calcul">Combien de clients pour rembourser votre site ?</h2>
+      <p class="intro">Prix du site ÷ (panier moyen × marge). Ajustez avec vos chiffres.</p>
+      <Calculateur />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-prix">
+    <div class="conteneur">
+      <h2 id="faq-prix" class="centre">Questions sur les prix</h2>
+      <Faq questions={FAQ_PRIX} />
+    </div>
+  </section>
+
+  <CtaFinal titre="Commencez par voir votre site" />
+</Base>
+
+<style>
+  .haut { padding-top: clamp(40px, 6vw, 72px); }
+  .haut h1 { max-width: 20ch; margin-inline: auto; }
+  .haut .intro { margin-bottom: 36px; }
+  .tableau-defile { overflow-x: auto; margin-top: 28px; border-radius: var(--rayon-l); border: 1px solid var(--bordure); background: #fff; }
+  .tableau { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .95rem; }
+  .tableau th, .tableau td { padding: 14px 16px; text-align: center; border-bottom: 1px solid var(--bordure); }
+  .tableau tbody tr:last-child th, .tableau tbody tr:last-child td { border-bottom: 0; }
+  .tableau thead th { font: 700 1.1rem var(--titre); color: var(--marine); background: #fff; }
+  .tableau thead th:nth-child(3) { color: var(--bleu); }
+  .tableau tbody th { text-align: left; font-weight: 500; color: var(--marine); width: 38%; }
+  .tableau td:nth-child(3) { background: rgba(232, 238, 255, .5); }
+  .oui, .non { display: inline-block; width: 24px; height: 24px; border-radius: 50%; vertical-align: middle; }
+  .oui { background: var(--bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .non { background: var(--bordure) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234B5563' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  .hors { margin-top: 36px; }
+  .hors .coches { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .deja { margin-top: 28px; }
+  .deja__prix { font-size: 1.8rem; margin: 6px 0 10px; color: var(--marine); }
+  .section :global(.calc), .section :global(.faq) { margin-top: 28px; }
+</style>

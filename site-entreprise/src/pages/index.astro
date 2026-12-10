@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import Etapes from '../components/Etapes.astro';
+import Exemples from '../components/Exemples.astro';
+import Formules from '../components/Formules.astro';
+import Calculateur from '../components/Calculateur.astro';
+import Faq from '../components/Faq.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { CONSTAT, SOURCE_BRIGHTLOCAL, DIFFERENCES, FAQ } from '../data/site';
+---
+<Base
+  titre="Création de site internet pour commerce à Paris · Next On The Web"
+  description="Sites vitrines clés en main pour artisans, restaurants, boutiques et coiffeurs à Paris. Visible sur Google dans votre quartier. Voyez une première version gratuite avant de décider."
+>
+  <section class="hero">
+    <div class="conteneur hero__grille">
+      <div>
+        <p class="surtitre">Sites vitrines pour commerces de quartier, à Paris</p>
+        <h1>Votre commerce mérite mieux qu'une page Facebook.</h1>
+        <p class="intro">Un site simple et rapide, visible sur Google dans votre quartier. Vous voyez une première version gratuite avant de décider.</p>
+        <div class="hero__boutons">
+          <a class="bouton" href="/contact">Demander ma version gratuite</a>
+          <a class="bouton bouton--clair" href="/exemples">Voir des exemples</a>
+        </div>
+        <ul class="coches hero__points">
+          <li><span>Vous ne payez qu'à la mise en ligne</span></li>
+          <li><span>Dès 39 €/mois, ou 490 € la 1<sup>re</sup> année</span></li>
+        </ul>
+      </div>
+      <div class="hero__visuel" aria-hidden="true">
+        <div class="telephone"><img src="/exemples/caviste.webp" alt="" width="390" height="700" fetchpriority="high" /></div>
+        <div class="telephone telephone--arriere"><img src="/exemples/fleuriste.webp" alt="" width="390" height="700" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--glacier" aria-labelledby="constat">
+    <div class="conteneur">
+      <h2 id="constat">Vos clients vous cherchent sur leur téléphone</h2>
+      <p class="intro">Et ils choisissent vite, parmi les quelques commerces qu'ils trouvent.</p>
+      <div class="grille grille--3 constat">
+        {CONSTAT.map((c) => (
+          <div class="carte">
+            <p class="chiffre constat__chiffre">{c.chiffre}</p>
+            <p>{c.texte}</p>
+          </div>
+        ))}
+      </div>
+      <p class="source">Source : <a href={SOURCE_BRIGHTLOCAL.url} rel="noopener" target="_blank">{SOURCE_BRIGHTLOCAL.nom}</a> ({SOURCE_BRIGHTLOCAL.precision}).</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="differences">
+    <div class="conteneur">
+      <p class="surtitre">Ce qu'on fait pour vous</p>
+      <h2 id="differences">Un site qui travaille pour votre commerce, sans effort de votre part</h2>
+      <div class="grille differences">
+        {DIFFERENCES.map((d, i) => (
+          <article class:list={['carte', { 'carte--forte': i === 0 }]}>
+            <Icone nom={d.icone} />
+            <h3>{d.titre}</h3>
+            <p>{d.texte}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--glacier" aria-labelledby="comment">
+    <div class="conteneur">
+      <p class="surtitre">Comment ça marche</p>
+      <h2 id="comment">Quatre étapes, et vous ne payez qu'à la fin</h2>
+      <Etapes />
+    </div>
+  </section>
+
+  <section class="section" id="metiers" aria-labelledby="exemples">
+    <div class="conteneur">
+      <p class="surtitre">Exemples par métier</p>
+      <h2 id="exemples">Projetez-vous avec un site de votre métier</h2>
+      <p class="intro">Des démos types, construites comme le sera votre site. Les commerces présentés sont fictifs.</p>
+      <Exemples />
+    </div>
+  </section>
+
+  <section class="section section--glacier" aria-labelledby="tarifs">
+    <div class="conteneur">
+      <div class="centre entete-centree">
+        <p class="surtitre">Formules</p>
+        <h2 id="tarifs">Des prix clairs, affichés</h2>
+      </div>
+      <Formules />
+      <p class="centre lien-tarifs"><a href="/tarifs">Comparer les formules en détail →</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="calcul">
+    <div class="conteneur">
+      <p class="surtitre">Le calcul</p>
+      <h2 id="calcul">Combien de clients pour rembourser votre site ?</h2>
+      <p class="intro">Prix du site ÷ (panier moyen × marge). Choisissez votre métier et ajustez avec vos chiffres.</p>
+      <Calculateur />
+    </div>
+  </section>
+
+  <section class="section section--glacier" aria-labelledby="faq">
+    <div class="conteneur">
+      <h2 id="faq" class="centre">Questions fréquentes</h2>
+      <Faq questions={FAQ} />
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>
+
+<style>
+  .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(56px, 8vw, 104px); overflow: hidden; }
+  .hero__grille { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .hero h1 { max-width: 14ch; }
+  .hero__boutons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 22px; }
+  .hero__points { font-weight: 500; color: var(--marine); }
+  .hero__visuel { position: relative; height: 560px; }
+  .telephone { position: absolute; width: 250px; aspect-ratio: 390 / 760; border-radius: 36px; border: 9px solid var(--marine); background: var(--marine); overflow: hidden; box-shadow: 0 30px 60px rgba(11, 27, 63, .25); right: 40px; top: 10px; z-index: 2; }
+  .telephone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 26px; }
+  .telephone--arriere { right: 210px; top: 70px; z-index: 1; transform: rotate(-6deg); opacity: .95; }
+  .constat { margin: 32px 0 16px; }
+  .constat__chiffre { font-size: clamp(3rem, 8vw, 4.2rem); margin-bottom: 12px; }
+  .constat .carte p:last-child { margin: 0; color: var(--marine); font-weight: 500; }
+  .differences { margin-top: 36px; grid-template-columns: repeat(4, 1fr); }
+  .differences .carte--forte { grid-column: span 2; background: var(--glacier); border-color: var(--bleu); }
+  .differences .carte--forte h3 { font-size: 1.5rem; }
+  .differences .carte--forte :global(.icone) { background: #fff; }
+  .differences .carte--forte p { font-size: 1.05rem; color: var(--marine); }
+  @media (max-width: 1080px) { .differences { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .differences { grid-template-columns: 1fr; } .differences .carte--forte { grid-column: auto; } }
+  .differences h3 { margin: 16px 0 8px; }
+  .differences p { margin: 0; color: var(--ardoise-2); }
+  .carte--forte { border: 2px solid var(--bleu); }
+  #comment + :global(.etapes), .section :global(.etapes) { margin-top: 36px; }
+  #metiers :global(.exemples) { margin-top: 32px; }
+  .entete-centree { margin-bottom: 24px; }
+  .lien-tarifs { margin: 24px 0 0; font-weight: 600; }
+  .section :global(.calc) { margin-top: 32px; }
+  .section :global(.faq) { margin-top: 32px; }
+  @media (max-width: 960px) {
+    .hero__grille { grid-template-columns: 1fr; }
+    .hero__visuel { height: 420px; max-width: 420px; width: 100%; margin-inline: auto; }
+    .telephone { width: 200px; right: 20px; }
+    .telephone--arriere { right: 170px; top: 50px; }
+  }
+  @media (max-width: 420px) {
+    .hero__boutons .bouton { width: 100%; }
+    .hero__visuel { height: 360px; }
+    .telephone { width: 170px; right: 4px; }
+    .telephone--arriere { right: 140px; }
+  }
+</style>

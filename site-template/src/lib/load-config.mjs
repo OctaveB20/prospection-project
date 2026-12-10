@@ -5,9 +5,14 @@ import path from 'node:path';
 
 export const CONFIG_PAR_DEFAUT = 'configs/fleuriste-atelier-petale.json';
 
-// Offre au 11/11/2026 (docs/offre-et-prix.md) : sections réservées à la formule Plus.
-const FORMULES = { base: {}, plus: {} };
-const SECTIONS_PLUS = ['reservation', 'devis', 'acces'];
+// Offre au 10/12/2026 (docs/offre-et-prix.md) : Basique / Plus / Premium.
+// Modules métier : 1 au choix en Basique, 2 en Plus, tous en Premium.
+const FORMULES = {
+  basique: { modules: 1, galerie: 15, produits: false },
+  plus: { modules: 2, galerie: 30, produits: true },
+  premium: { modules: Infinity, galerie: Infinity, produits: true },
+};
+const MODULES_METIER = ['tarifs', 'devis', 'reservation', 'menu'];
 
 // Règle Google : aucune photo issue de Google dans les sites ou démos.
 const DOMAINES_INTERDITS = [
@@ -50,7 +55,7 @@ export function validerConfig(cfg) {
   if (cfg.slug && !/^[a-z0-9-]+$/.test(cfg.slug)) e.push('slug : minuscules, chiffres et tirets uniquement');
   requis(cfg.metier, 'metier');
   requis(cfg.formule, 'formule');
-  if (cfg.formule && !FORMULES[cfg.formule]) e.push(`formule inconnue : ${cfg.formule} (base, plus)`);
+  if (cfg.formule && !FORMULES[cfg.formule]) e.push(`formule inconnue : ${cfg.formule} (basique, plus, premium)`);
   requis(cfg.commerce?.nom, 'commerce.nom');
   requis(cfg.commerce?.telephone, 'commerce.telephone');
   requis(cfg.commerce?.adresse?.rue, 'commerce.adresse.rue');
@@ -70,10 +75,18 @@ export function validerConfig(cfg) {
     }
   }
 
-  if (cfg.formule === 'base' && cfg.sections) {
-    const enTrop = SECTIONS_PLUS.filter((m) => cfg.sections[m]?.actif);
-    if (enTrop.length) {
-      e.push(`formule base : ${enTrop.join(', ')} réservé(s) à la formule Plus`);
+  const regles = FORMULES[cfg.formule];
+  if (regles && cfg.sections) {
+    const actifs = MODULES_METIER.filter((m) => cfg.sections[m]?.actif);
+    if (actifs.length > regles.modules) {
+      e.push(`formule ${cfg.formule} : ${regles.modules} module(s) métier max, ${actifs.length} actifs (${actifs.join(', ')})`);
+    }
+    const nbImages = cfg.sections.galerie?.images?.length ?? 0;
+    if (cfg.sections.galerie?.actif && nbImages > regles.galerie) {
+      e.push(`formule ${cfg.formule} : galerie limitée à ${regles.galerie} photos (${nbImages} fournies)`);
+    }
+    if (!regles.produits && cfg.sections.produits?.actif) {
+      e.push(`formule ${cfg.formule} : les produits / services détaillés ne sont pas inclus`);
     }
   }
 

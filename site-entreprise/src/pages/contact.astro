@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import { ENTREPRISE } from '../data/site';
+import { avecPlaceholders } from '../lib/texte';
+
+// Envoi via Web3Forms (formulaire de la stack) : la clé publique est liée à l'adresse qui reçoit les demandes.
+const cle = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const merci = new URL('/merci', Astro.site).href;
+const METIERS_FORM = ['Artisan', 'Restaurant', 'Boutique', 'Coiffeur / institut', 'Café / boulangerie', 'Autre'];
+---
+<Base
+  titre="Demander ma version gratuite"
+  description="Demandez une première version gratuite et sans engagement du site de votre commerce. Vous ne payez qu'à la mise en ligne."
+>
+  <section class="section contact">
+    <div class="conteneur contact__grille">
+      <div>
+        <p class="surtitre">Gratuit et sans engagement</p>
+        <h1>Demandez la première version de votre site</h1>
+        <p class="intro">Quelques informations sur votre commerce, et je vous recontacte pour en parler. Vous voyez votre site avant de décider, et vous ne payez qu'à la mise en ligne.</p>
+        <ul class="coches">
+          <li>Un échange par téléphone ou en boutique</li>
+          <li>Une première version avec vos horaires, vos services et vos avis</li>
+          <li>Vous décidez ensuite, sans pression</li>
+        </ul>
+        <div class="carte contact__direct">
+          <p><strong>Vous préférez appeler ou écrire ?</strong></p>
+          <p>Téléphone : <span set:html={avecPlaceholders(ENTREPRISE.telephone)} /><br />Email : <span set:html={avecPlaceholders(ENTREPRISE.email)} /></p>
+        </div>
+      </div>
+
+      <form class="carte formulaire" method="post" action="https://api.web3forms.com/submit">
+        <input type="hidden" name="access_key" value={cle} />
+        <input type="hidden" name="subject" value="Nouvelle demande de version gratuite" />
+        <input type="hidden" name="from_name" value="Site Next On The Web" />
+        <input type="hidden" name="redirect" value={merci} />
+        <input type="hidden" name="formule" value="" data-formule />
+        <!-- Piège anti-spam : invisible pour les humains, rempli par les robots -->
+        <input type="checkbox" name="botcheck" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <label>Nom du commerce *<input name="commerce" required autocomplete="organization" /></label>
+        <label>Métier *
+          <select name="metier" required>
+            <option value="">Choisir…</option>
+            {METIERS_FORM.map((m) => <option>{m}</option>)}
+          </select>
+        </label>
+        <label>Arrondissement ou adresse *<input name="adresse" required autocomplete="street-address" placeholder="ex. Paris 11e" /></label>
+        <label>Prénom et nom *<input name="name" required autocomplete="name" /></label>
+        <div class="formulaire__ligne">
+          <label>Téléphone *<input name="telephone" type="tel" required autocomplete="tel" inputmode="tel" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" /></label>
+        </div>
+        <label>Lien actuel <span class="facultatif">fiche Google, Instagram, Facebook ou site</span><input name="lien" type="url" inputmode="url" placeholder="https://" /></label>
+        <label>Message<textarea name="message" rows="4" placeholder="Ce que vous aimeriez sur votre site, vos questions…"></textarea></label>
+        <label class="consentement">
+          <input type="checkbox" name="consentement" value="oui" required />
+          <span>J'accepte d'être recontacté au sujet de ma demande. * <a href="/confidentialite">Confidentialité</a></span>
+        </label>
+        {cle ? (
+          <button class="bouton" type="submit">Demander ma version gratuite</button>
+        ) : (
+          <>
+            <button class="bouton" type="submit" disabled>Demander ma version gratuite</button>
+            <p class="formulaire__alerte"><span class="placeholder">[À COMPLÉTER : clé Web3Forms (PUBLIC_WEB3FORMS_KEY)]</span> Le formulaire n'envoie rien tant qu'elle n'est pas définie.</p>
+          </>
+        )}
+        <p class="formulaire__note">* Champs obligatoires. Vos données servent uniquement à répondre à votre demande.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  // Reprend la formule choisie sur la page Tarifs (?formule=plus).
+  (function () {
+    var f = new URLSearchParams(location.search).get('formule');
+    var champ = document.querySelector('[data-formule]');
+    if (champ && /^(basique|plus|premium)$/.test(f || '')) champ.value = f;
+  })();
+</script>
+
+<style>
+  .contact__grille { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
+  .contact .coches { margin: 24px 0; }
+  .contact__direct p { margin: 0 0 .4em; }
+  .formulaire { display: grid; gap: 16px; padding: 28px; box-shadow: var(--ombre); }
+  .formulaire label { display: grid; gap: 6px; font-weight: 600; color: var(--marine); font-size: .95rem; }
+  .facultatif { font-weight: 400; color: var(--ardoise-2); font-size: .85rem; }
+  .formulaire input:not([type='checkbox']), .formulaire select, .formulaire textarea {
+    width: 100%; min-width: 0; min-height: 50px; padding: 12px 14px; border-radius: 12px;
+    border: 1.5px solid var(--bordure); background: #fff; color: var(--marine); font: 400 max(16px, 1rem) var(--texte);
+  }
+  .formulaire textarea { resize: vertical; }
+  .formulaire input:focus, .formulaire select:focus, .formulaire textarea:focus { outline: none; border-color: var(--bleu); box-shadow: 0 0 0 4px rgba(22, 64, 214, .12); }
+  .formulaire__ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .consentement { grid-template-columns: 24px 1fr !important; align-items: start; font-weight: 400 !important; color: var(--ardoise) !important; }
+  .consentement input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--bleu); }
+  .piege { position: absolute; left: -9999px; opacity: 0; }
+  .formulaire .bouton { width: 100%; }
+  .formulaire .bouton:disabled { opacity: .5; cursor: not-allowed; }
+  .formulaire__alerte, .formulaire__note { margin: 0; font-size: .88rem; color: var(--ardoise-2); }
+  @media (max-width: 900px) { .contact__grille { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .formulaire__ligne { grid-template-columns: 1fr; } .formulaire { padding: 20px; } }
+</style>

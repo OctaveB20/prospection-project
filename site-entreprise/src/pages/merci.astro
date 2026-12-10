@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { ENTREPRISE } from '../data/site';
+import { avecPlaceholders } from '../lib/texte';
+---
+<Base titre="Demande envoyée" description="Votre demande de version gratuite a bien été envoyée." noindex>
+  <section class="section">
+    <div class="conteneur centre merci">
+      <p class="merci__icone" aria-hidden="true"></p>
+      <h1>Merci, votre demande est bien partie</h1>
+      <p class="intro centre">Je vous rappelle sous <span set:html={avecPlaceholders(ENTREPRISE.rappel)} /> pour parler de votre commerce et préparer votre première version.</p>
+      <a class="bouton bouton--clair" href="/exemples">En attendant, voir des exemples</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .merci { max-width: 640px; }
+  .merci__icone { width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; background: var(--bleu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 30px no-repeat; }
+</style>

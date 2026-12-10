@@ -1,0 +1,23 @@
+---
+import { ENTREPRISE } from '../data/site';
+import { avecPlaceholders } from '../lib/texte';
+interface Props { titre?: string }
+const { titre = 'Voyez votre site avant de décider' } = Astro.props;
+---
+<section class="section section--marine cta">
+  <div class="conteneur centre">
+    <h2>{titre}</h2>
+    <p class="intro centre">Une première version de votre site, gratuite et sans engagement. Vous ne payez qu'à la mise en ligne.</p>
+    <div class="cta__boutons">
+      <a class="bouton bouton--blanc" href="/contact">Demander ma version gratuite</a>
+      <a class="bouton cta__secondaire" href="/exemples">Voir des exemples</a>
+    </div>
+    <p class="cta__contact">Ou directement : <span set:html={avecPlaceholders(ENTREPRISE.telephone)} /> · <span set:html={avecPlaceholders(ENTREPRISE.email)} /></p>
+  </div>
+</section>
+<style>
+  .cta__boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px 0 20px; }
+  .cta__secondaire { background: transparent; border-color: rgba(201, 212, 242, .5); }
+  .cta__secondaire:hover { background: rgba(255, 255, 255, .08); border-color: #fff; }
+  .cta__contact { margin: 0; color: var(--sur-marine); }
+</style>

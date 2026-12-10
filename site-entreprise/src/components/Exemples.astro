@@ -1,0 +1,48 @@
+---
+// Démos types : captures de nos propres démos. Les métiers sans démo sont annoncés « en préparation ».
+import { DEMOS } from '../data/site';
+---
+<div class="exemples">
+  {DEMOS.map((d) => d.url ? (
+    <a class="exemple" href={d.url} target="_blank" rel="noopener">
+      <span class="exemple__ecran">
+        <img src={`/${d.image}`} alt={`Aperçu mobile de la démo ${d.metier.toLowerCase()} (${d.nom})`} width="390" height="700" loading="lazy" decoding="async" />
+      </span>
+      <span class="exemple__texte">
+        <span class="exemple__etiquette">Exemple</span>
+        <strong>{d.metier}</strong>
+        <span>{d.nom}, {d.lieu}</span>
+        <span class="exemple__lien">Voir la démo <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+  ) : (
+    <div class="exemple exemple--prochain">
+      <span class="exemple__ecran exemple__ecran--vide" aria-hidden="true"></span>
+      <span class="exemple__texte">
+        <span class="exemple__etiquette">En préparation</span>
+        <strong>{d.metier}</strong>
+        <span>Démo type bientôt en ligne</span>
+      </span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .exemples { display: grid; gap: 20px; grid-template-columns: repeat(5, 1fr); }
+  .exemple { display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--bordure); border-radius: var(--rayon-l); padding: 14px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+  a.exemple:hover { transform: translateY(-3px); box-shadow: 0 18px 36px rgba(11, 27, 63, .1); border-color: var(--bleu-clair); }
+  .exemple__ecran { display: block; aspect-ratio: 390 / 700; border-radius: 12px; overflow: hidden; background: var(--glacier); border: 1px solid var(--bordure); }
+  .exemple__ecran img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .exemple__ecran--vide { background: repeating-linear-gradient(135deg, var(--glacier) 0 12px, #fff 12px 24px); }
+  .exemple__texte { display: grid; gap: 2px; padding: 0 4px 4px; font-size: .92rem; color: var(--ardoise-2); }
+  .exemple__texte strong { font-family: var(--titre); font-size: 1.15rem; }
+  .exemple__etiquette { justify-self: start; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--glacier); color: var(--bleu); margin-bottom: 6px; }
+  .exemple--prochain .exemple__etiquette { background: #F1F3F8; color: var(--ardoise-2); }
+  .exemple__lien { margin-top: 6px; color: var(--bleu); font-weight: 600; }
+  @media (max-width: 1080px) { .exemples { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) {
+    .exemples { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(68%, 260px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gouttiere) 16px; margin-inline: calc(-1 * var(--gouttiere)); scrollbar-width: none; }
+    .exemples::-webkit-scrollbar { display: none; }
+    .exemple { scroll-snap-align: start; }
+  }
+</style>

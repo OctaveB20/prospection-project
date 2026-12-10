@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculateur from '../components/Calculateur.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import { METIERS, DEMOS, FORMULES, prix } from '../data/site';
+
+export function getStaticPaths() {
+  return METIERS.map((m) => ({ params: { metier: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const demos = DEMOS.filter((d) => (m.demos as readonly string[]).includes(d.id) && d.url);
+const formule = FORMULES.find((f) => f.id === m.formule)!;
+---
+<Base
+  titre={`Site internet pour ${m.nom.toLowerCase()} à Paris`}
+  description={`${m.titre}. Site vitrine clés en main pour ${m.exemples} à Paris, visible sur Google dans votre quartier. Première version gratuite.`}
+>
+  <section class="section haut">
+    <div class="conteneur metier__grille">
+      <div>
+        <p class="surtitre">{m.nom} · {m.exemples}</p>
+        <h1>{m.titre}</h1>
+        <p class="intro">{m.intro}</p>
+        <a class="bouton" href="/contact">Demander ma version gratuite</a>
+      </div>
+      <div class="carte metier__besoins">
+        <h2>Ce qui compte pour vous</h2>
+        <ul class="coches">{m.besoins.map((b) => <li>{b}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--glacier">
+    <div class="conteneur metier__deux">
+      <div>
+        <h2>Les modules utiles pour votre métier</h2>
+        <ul class="coches">{m.modules.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="carte">
+        <p class="surtitre">Formule conseillée</p>
+        <h3>{m.conseil}</h3>
+        <p>À partir de <strong>{prix(formule.mensuel)}/mois</strong>, ou <strong>{prix(formule.annuel.premiere)}</strong> la 1<sup>re</sup> année.</p>
+        <a href="/tarifs">Voir toutes les formules →</a>
+      </div>
+    </div>
+  </section>
+
+  {demos.length > 0 && (
+    <section class="section">
+      <div class="conteneur">
+        <h2>Exemples pour votre métier</h2>
+        <div class="metier__demos">
+          {demos.map((d) => (
+            <a class="carte metier__demo" href={d.url!} target="_blank" rel="noopener">
+              <img src={`/${d.image}`} alt={`Aperçu de la démo ${d.metier.toLowerCase()}`} width="390" height="700" loading="lazy" />
+              <span><span class="etiquette">Exemple</span><strong>{d.metier}</strong> · {d.nom}, {d.lieu}<br /><span class="lien">Voir la démo →</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', { 'section--glacier': demos.length > 0 }]}>
+    <div class="conteneur">
+      <h2>Combien de clients pour rembourser votre site ?</h2>
+      <p class="intro">Les valeurs sont des estimations pour votre métier : remplacez-les par vos chiffres.</p>
+      <Calculateur metier={m.calcul.metier} />
+    </div>
+  </section>
+
+  <CtaFinal />
+</Base>
+
+<style>
+  .haut { padding-top: clamp(40px, 6vw, 72px); }
+  .metier__grille { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .metier__grille .intro { margin-bottom: 28px; }
+  .metier__besoins h2 { font-size: 1.3rem; }
+  .metier__deux { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
+  .metier__deux .coches { margin-top: 20px; }
+  .metier__deux h3 { font-size: 1.35rem; }
+  .metier__demos { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 24px; }
+  .metier__demo { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; text-decoration: none; color: var(--ardoise); }
+  .metier__demo img { border-radius: 10px; border: 1px solid var(--bordure); aspect-ratio: 390 / 700; object-fit: cover; object-position: top; }
+  .etiquette { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--glacier); color: var(--bleu); margin-bottom: 6px; }
+  .lien { color: var(--bleu); font-weight: 600; }
+  .section :global(.calc) { margin-top: 28px; }
+  @media (max-width: 860px) { .metier__grille, .metier__deux { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,21 @@
+---
+import PageLegale from '../components/PageLegale.astro';
+import { ENTREPRISE } from '../data/site';
+import { avecPlaceholders as p } from '../lib/texte';
+---
+<PageLegale titre="Confidentialité" description="Comment Next On The Web traite les données envoyées via le formulaire.">
+  <h2>Données collectées</h2>
+  <p>Via le formulaire « Demander ma version gratuite » : nom du commerce, métier, arrondissement ou adresse, prénom et nom, téléphone, email (facultatif), lien actuel (facultatif) et message.</p>
+  <h2>Finalité</h2>
+  <p>Uniquement vous recontacter au sujet de votre demande et préparer la première version de votre site. Vos données ne sont ni revendues ni utilisées à d'autres fins.</p>
+  <h2>Transmission</h2>
+  <p>Le formulaire est transmis par le service Web3Forms, qui fait suivre votre demande par email. <span class="placeholder">[À COMPLÉTER : vérifier la localisation et les garanties du prestataire d'envoi]</span></p>
+  <h2>Durée de conservation</h2>
+  <p><span class="placeholder">[À COMPLÉTER : durée de conservation, par exemple jusqu'à la fin de l'échange commercial]</span></p>
+  <h2>Vos droits</h2>
+  <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à <span set:html={p(ENTREPRISE.email)} />. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+  <h2 id="desinscription">Ne plus être contacté</h2>
+  <p>Si vous avez reçu un message de notre part au sujet de votre commerce et ne souhaitez plus être contacté, répondez simplement « STOP » à ce message, ou écrivez à <span set:html={p(ENTREPRISE.email)} />. Votre demande est prise en compte sans délai.</p>
+  <h2>Cookies</h2>
+  <p>Aucun cookie n'est déposé sur ce site. Les statistiques de visite, quand elles seront activées, seront mesurées sans cookie.</p>
+</PageLegale>
