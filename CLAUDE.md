@@ -6,7 +6,7 @@ Circuit : Scanner (Google Places + PageSpeed) → Score → CRM → Génération
 
 Documents de référence, à lire avant de proposer une étape :
 - `docs/roadmap-projet.md` : phases 0 à 6. Indique toujours dans quelle phase on se situe.
-- `docs/offre-et-prix.md` : formules Base (350 €) / Plus (450 €) + maintenance 20 €/mois, SEO local inclus, paiement, coûts, cibles par métier, fiscalité. Ces décisions sont prises : ne propose pas d'autre grille sauf demande explicite, et signale toute idée qui les contredit.
+- `docs/offre-et-prix.md` : formules Basique / Plus / Premium (490 / 790 / 1 290 € la 1ère année, ou 39 / 69 / 109 €/mois), SEO local inclus, paiement, coûts, cibles par métier, fiscalité. Ces décisions sont prises : ne propose pas d'autre grille sauf demande explicite, et signale toute idée qui les contredit.
 
 ## Stack (décidée — ne pas proposer d'alternatives sauf demande)
 - Back-office interne : Python + Streamlit (scanner, scoring, CRM, génération) ; base SQLite en local, Postgres Supabase en ligne (Streamlit Community Cloud), via `DATABASE_URL`
@@ -39,8 +39,8 @@ Documents de référence, à lire avant de proposer une étape :
 - Adapter au métier (artisan, restaurant, boutique, coiffeur, café) — voir les cibles dans `docs/offre-et-prix.md`.
 - Comparer le prix à ce que le commerce paie déjà (Planity, TheFork…), jamais à une agence.
 - Toujours inclure le calcul « clients à gagner pour rembourser le site » :
-  `prix 1ère année ÷ (panier moyen × marge)`, avec les chiffres du commerce (prix 1ère année = création + 12 × 20 €).
-  Exemple : formule Base = 350 + 240 = 590 € la 1ère année ; restaurant avec panier moyen 25 € et marge 30 % → 590 ÷ (25 × 0,30) ≈ 79 couverts sur l'année, soit 1 à 2 par semaine.
+  `prix annuel ÷ (panier moyen × marge)`, avec les chiffres du commerce.
+  Exemples : plombier, formule Plus : 790 € ÷ (180 € × 60 %) = 7,3, soit 8 clients sur l'année ; caviste, Plus : 790 € ÷ (35 € × 40 %) = 56,4, soit 57 clients, environ un par semaine.
 - Ne jamais mentionner le chèque numérique Île-de-France (aide close).
 - Prospection email B2B conforme CNIL : message en lien avec l'activité du destinataire + lien de désabonnement dans chaque envoi.
 
@@ -48,6 +48,9 @@ Documents de référence, à lire avant de proposer une étape :
 - Répondre en français, de façon directe et actionnable.
 - Exemples ancrés dans des cas réels (vrais types de commerces, vrais quartiers parisiens), pas de génériques.
 - Si une idée pose problème (coût, juridique, technique, commercial) : le dire franchement et proposer mieux.
+
+## Site de l'entreprise
+`site-entreprise/` : site vitrine de Next On The Web (Astro, projet à part du template client). Contenu et prix dans `site-entreprise/src/data/site.ts`. Identité : bleu roi #1640D6, marine #0B1B3F, Space Grotesk + Inter. Aucun faux avis ni faux compteur ; placeholders [À COMPLÉTER] visibles tant que non décidés.
 
 ## Source de vérité
 Ce dépôt est la référence pour la stack et les règles de code. Si `docs/offre-et-prix.md` ou `docs/roadmap-projet.md` change ici, le reporter aussi dans le Projet claude.ai « construction site petit commerce » (et inversement).

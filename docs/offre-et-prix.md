@@ -1,36 +1,39 @@
-# Offre, prix, SEO et coûts — décisions au 11/11/2026
+# Offre, prix, SEO et coûts — décisions au 10/12/2026
 
-Remplace la grille Basique / Plus / Premium du 10/11/2026 (voir « Changements de direction » dans `docs/roadmap-projet.md`).
+Grille du brief « site Next On The Web » du 10/12/2026 : elle remplace la grille Base 350 € / Plus 450 € + 20 €/mois (voir « Changements de direction » dans `docs/roadmap-projet.md`).
 
 ## Formules
-| | **Base** | **Plus** |
+| | Basique | Plus | Premium |
+|---|---|---|---|
+| Pages | 1 | jusqu'à 4 | jusqu'à 6 |
+| Galerie | 15 photos | 30 photos | oui |
+| Réseaux sociaux, avis Google, appel, itinéraire, contact, référencement local | oui | oui | oui |
+| Modules métier (carte/menu, tarifs, formulaire de devis, bouton réservation) | 1 au choix | 2 au choix | tous les utiles |
+| Produits / services détaillés | non | oui | oui |
+| Langues | FR | FR + EN | FR + EN + 1 |
+| Fiche Google | lien | optimisée | optimisée + gérée chaque mois |
+| Modifications | 1 petite/mois | 2/mois | illimitées, prioritaires |
+| Précommande / click & collect | non | non | oui |
+| Rapport de visites | trimestriel | trimestriel | mensuel |
+
+Hors offre : e-commerce complet, logo, photos pro, blog, application.
+
+## Deux façons de payer (pas plus)
+| Formule | Paiement annuel (1ère année tout compris, puis renouvellement) | Paiement mensuel, sans frais de création, engagement 12 mois |
 |---|---|---|
-| Création (une fois) | **350 €** | **450 €** |
-| Site vitrine 1 page, mobile, rapide | oui | oui |
-| Photos (fournies par le commerçant, jamais de photos Google) | oui | oui |
-| Menu / carte / tarifs | oui | oui |
-| Avis Google (note, nb d'avis, extraits, lien vers la fiche) | oui | oui |
-| Contact : appel, email, adresse, bouton itinéraire, réseaux | oui | oui |
-| **SEO local de départ** (détail plus bas) | oui | oui |
-| Moteur de réservation intégré (Planity, Zenchef, TheFork — jamais recodé) | — | oui |
-| Version anglaise | — | oui |
-| Formulaire de demande de devis | — | oui |
-| Carte d'accès intégrée (OpenStreetMap, sans cookies) | — | oui |
+| Basique | 490 €, puis 240 €/an | 39 €/mois |
+| Plus | 790 €, puis 348 €/an | 69 €/mois |
+| Premium | 1 290 €, puis 588 €/an | 109 €/mois |
 
-**Maintenance : 20 €/mois** (les deux formules) : modifications, ajouts, debug, hébergement, nom de domaine, HTTPS, suivi SEO.
+Base de calcul : création + mensuel = Basique 350 € + 20 €/mois, Plus 590 € + 29 €/mois, Premium 890 € + 49 €/mois.
 
-Hors offre : e-commerce, click & collect, logo, photos pro, blog, application.
-
-### Contenu de la maintenance (proposé, à valider)
-- Modifications et ajouts de contenu (horaires, menu, photos, textes) : **jusqu'à 1 h de travail par mois**, au-delà sur devis.
-- Debug, mises à jour, hébergement, domaine et certificat HTTPS inclus.
-- Fiche Google tenue à jour (horaires, fermetures exceptionnelles) et vérification mensuelle de la Search Console.
-- Rapport trimestriel : visites (Umami), recherches qui amènent sur le site (Search Console), appels et itinéraires (fiche Google).
-
-Pourquoi un plafond : 20 €/mois = 240 €/an, soit ≈ 173 € nets après cotisations. Sans limite, 2 h de travail par mois font tomber à environ 7 €/h net.
+- Prélèvement SEPA, engagement écrit au contrat, **paiement à la mise en ligne**. Première version gratuite et sans engagement.
+- Mise en avant : Plus, « recommandée pour les artisans et restaurants » (pas de « la plus choisie » tant qu'il n'y a pas de clients).
+- TVA : [À COMPLÉTER] selon le régime (si franchise : « TVA non applicable, art. 293 B du CGI », prix sans TVA).
+- [À COMPLÉTER] Après 12 mois, le mensuel reste-t-il au même prix ou redescend-il au niveau du simple abonnement ? Ne rien afficher tant que ce n'est pas tranché.
 
 ## SEO local (argument de vente clé)
-### Inclus à la création (Base et Plus)
+### Inclus dans toutes les formules
 - Site statique rapide, objectif PageSpeed mobile ≥ 90.
 - Titres et descriptions « métier + quartier » (ex. « Fleuriste à Montmartre, Paris 18e »), données structurées schema.org, `sitemap.xml` et `robots.txt`.
 - Google Search Console : propriété validée, sitemap envoyé, demande d'indexation.
@@ -53,36 +56,36 @@ Pourquoi un plafond : 20 €/mois = 240 €/an, soit ≈ 173 € nets après cot
 | Suivi de positions local (Local Falcon Starter) | 24,99 $/mois pour tous les clients ([agrégateur, sept. 2026](https://hackceleration.com/fr/labs/meilleur/logiciel-suivi-positions-seo-local)) | à partir d'environ 10 clients (≈ 2,50 $/client/mois) |
 | Alternative : BrightLocal | ≈ 31 à 41 $/mois (non confirmé) | idem |
 | **Ton temps** : mise en place SEO | ≈ 2 à 3 h par client (estimation à mesurer en phase 0) | à la création |
-| **Ton temps** : suivi | ≈ 15 à 30 min par client et par mois (estimation) | inclus dans les 20 €/mois |
+| **Ton temps** : suivi | ≈ 15 à 30 min par client et par mois (estimation) | inclus dans l'abonnement |
 
 Avant 10 clients, pas d'outil payant : la Search Console donne déjà les positions moyennes et les recherches, gratuitement.
 
-## Paiement
-- **Création** : payée à la mise en ligne (option à décider : acompte de 30 % à la signature).
-- **Maintenance** : 20 €/mois par prélèvement SEPA (GoCardless : 1 % + 0,20 € par prélèvement + TVA non récupérable ≈ 0,48 €, soit ≈ 5,80 €/an), ou 240 €/an payés d'avance (≈ 2,40 € de frais).
-- Engagement de 12 mois sur la maintenance, écrit au contrat.
-
 ## Rentabilité par client
-| | Base | Plus |
-|---|---|---|
-| CA 1ère année (création + 12 × 20 €) | 590 € | 690 € |
-| Cotisations + impôt (27,8 %) | − 164 € | − 192 € |
-| Domaine (1ère année) + SEPA mensuel + QR code | ≈ − 15 € | ≈ − 15 € |
-| **Net 1ère année** | **≈ 411 €** (≈ 449 € avec l'ACRE) | **≈ 483 €** (≈ 527 € avec l'ACRE) |
-| **Net les années suivantes** (240 € de maintenance) | **≈ 158 €/an** | **≈ 158 €/an** |
+Cotisations + impôt 27,8 % du CA ; frais par client (domaine, SEPA) ≈ 15 €/an.
 
-Le vrai coût est ton temps : création + SEO de départ, puis maintenance plafonnée.
+| | Basique | Plus | Premium |
+|---|---|---|---|
+| Net 1ère année, paiement annuel | ≈ 339 € (sur 490 €) | ≈ 555 € (sur 790 €) | ≈ 916 € (sur 1 290 €) |
+| Net 1ère année, paiement mensuel | ≈ 323 € (sur 468 €) | ≈ 583 € (sur 828 €) | ≈ 929 € (sur 1 308 €) |
+| Net les années suivantes (renouvellement annuel) | ≈ 158 €/an | ≈ 236 €/an | ≈ 409 €/an |
 
-**Clients à gagner pour rembourser le site** = prix 1ère année ÷ (panier moyen × marge). Exemple : restaurant en Base, panier 25 €, marge 30 % → 590 ÷ 7,50 ≈ 79 couverts sur l'année, soit 1 à 2 par semaine. En Plus : 690 ÷ 7,50 ≈ 92 couverts, soit ~2 par semaine.
+**Clients à gagner pour rembourser le site** = prix annuel ÷ (panier moyen × marge), avec les chiffres du commerce :
+- Plombier, Plus : 790 € ÷ (180 € × 60 %) = 7,3, soit **8 clients sur l'année**.
+- Caviste, Plus : 790 € ÷ (35 € × 40 %) = 56,4, soit **57 clients sur l'année**, environ un par semaine.
 
 ## Cibles par métier (estimations, à valider en phase 0)
-| Métier | Volonté de payer | Formule conseillée |
-|---|---|---|
-| Artisans (plombier, électricien, menuisier) | haute | Plus : formulaire de devis |
-| Restaurants | moyenne à haute | Base (menu) ou Plus (réservation + anglais) |
-| Boutiques (fleuriste, caviste, épicerie fine) | moyenne | Base, ou Plus si devis (mariages, événements) |
-| Coiffeurs, barbiers, instituts | faible à moyenne | Base ; Plus si bouton Planity intégré |
-| Cafés, boulangeries, tabacs, snacks | faible | Base, priorité basse au scanner |
+| Métier | Volonté de payer | Formule conseillée | Ce qui compte pour eux |
+|---|---|---|---|
+| Artisans (plombier, électricien, menuisier) | haute | Plus : formulaire de devis + services détaillés | Être appelé en premier en cas d'urgence, demandes de devis qualifiées |
+| Restaurants | moyenne à haute | Basique (menu) ou Plus (menu + réservation + anglais) | Menu lisible sur mobile, bouton réserver, touristes |
+| Boutiques (fleuriste, caviste, épicerie fine) | moyenne | Basique ou Plus | Sélection, horaires, événements, touristes |
+| Coiffeurs, barbiers, instituts | faible à moyenne | Basique + bouton Planity | Prise de RDV Planity, galerie de réalisations |
+| Cafés, boulangeries, tabacs, snacks | faible | Basique | Horaires, itinéraire. Priorité basse |
+
+## Comparaison de prix autorisée (ce que le commerce paie déjà, jamais une agence)
+- Planity : 39 à 79 € HT/mois (agenda + page Planity). Source : comparatif Booksy.
+- Kouver (restaurants) : 119 € HT/mois. Source : Shine.
+- Solocal Connect : ≈ 69 € HT/mois (à revérifier avant publication).
 
 ## Coûts de l'activité
 ### Avant le premier client
@@ -106,17 +109,17 @@ Minimum : ≈ 6 à 10 €. Conseillé : ≈ 300 à 450 € la 1ère année.
 Domaine ≈ 9,35 € · email pro ≈ 82 € · RC Pro ≈ 200 à 400 € · CFE : 0 € la 1ère année, puis 0 € tant que le CA N-2 ≤ 5 000 € · serveur Umami (quelques €/mois, à chiffrer) · outil de suivi SEO à partir de ~10 clients ≈ 300 $/an. **Total ≈ 300 à 900 €/an selon le nombre de clients.**
 
 ### Coûts par client (par an)
-Domaine ≈ 6 € puis 9,35 € · hébergement 0 € · formulaire de devis Web3Forms 0 € (250 envois/mois) · SEPA ≈ 5,80 € · analytics Umami auto-hébergé ≈ 0 € (Plausible exclu : 9 $/mois par site, trop cher face à 20 €/mois).
+Domaine ≈ 6 € puis 9,35 € · hébergement 0 € · formulaire de devis Web3Forms 0 € (250 envois/mois) · SEPA ≈ 5,80 € · analytics Umami auto-hébergé ≈ 0 € (Plausible exclu : 9 $/mois par site, trop cher face à l'abonnement).
 
 ## Fiscalité
 Micro-entreprise BNC : 25,6 % + versement libératoire 2,2 % ≈ 27,8 % du CA (ACRE 1ère année : 19,2 % + 2,2 %). Plafond 83 600 €. Franchise de TVA jusqu'à 37 500 € de CA (seuil majoré 41 250 €) : mention « TVA non applicable, art. 293 B du CGI ». Chèque numérique Île-de-France clos : ne pas l'utiliser comme argument.
 
 ## Questions ouvertes
-- Section « Événements à venir » (dégustations, ateliers) : incluse en Base, en Plus, ou option payante ? Mise à jour des dates = modifications de maintenance.
-- La maintenance à 20 €/mois est-elle obligatoire ? (recommandé : oui, elle couvre hébergement, domaine et SEO)
-- Plafond de 1 h/mois de modifications : à confirmer.
-- Acompte à la signature ou tout à la mise en ligne ?
-- Combien de pages en Plus ? (la v1 du template est une page unique)
+- Prix du mensuel après 12 mois (même prix ou niveau abonnement).
+- Régime de TVA.
+- Délai de mise en ligne à afficher (pas avant qu'il soit tenu en pratique).
+- Propriété du site et résiliation (CGV).
+- Section « Événements à venir » (dégustations, ateliers) : module métier ou inclus ?
 
 ## Liens
 - README : https://claude.ai/artifact/Rb8bC8JQEKxUmfuZW7nb2s

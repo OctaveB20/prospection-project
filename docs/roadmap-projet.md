@@ -52,7 +52,7 @@ Scanner (Google Places + PageSpeed) → Score → CRM → Génération démo Ast
 - [ ] `config.json` par commerce rempli automatiquement depuis Places (nom, adresse, horaires, catégorie, 2-3 avis)
 - [ ] Visuels génériques par catégorie (pas de photos Google) — fleuriste et caviste faits, reste restaurant, artisans…
 - [ ] Démo publiée sur URL privée : `demo.<domaine>/<slug-commerce>`
-- [ ] 2 variantes visibles = les 2 formules (Base / Plus)
+- [ ] 3 variantes visibles = les 3 formules (Basique / Plus / Premium)
 
 ## Phase 4 — Argumentaire personnalisé
 - [ ] One-pager généré par commerce : sa note, son nb d'avis, concurrents à 500 m avec site, son score mobile éventuel
@@ -61,7 +61,7 @@ Scanner (Google Places + PageSpeed) → Score → CRM → Génération démo Ast
 - [ ] Export PDF + lien vers la démo
 
 ## Phase 5 — Offre, juridique, livraison
-- [x] Offre : Base 350 € / Plus 450 € + maintenance 20 €/mois, SEO local inclus (`docs/offre-et-prix.md`)
+- [x] Offre : Basique / Plus / Premium, paiement annuel ou mensuel, SEO local inclus (`docs/offre-et-prix.md`)
 - [ ] Plateforme de facturation électronique choisie (réception obligatoire depuis le 01/09/2026)
 - [ ] Statut pour facturer (micro-entreprise)
 - [ ] Contrat / CGV : propriété du site, durée, résiliation
@@ -79,6 +79,7 @@ Scanner (Google Places + PageSpeed) → Score → CRM → Génération démo Ast
 ## Changements de direction
 | Date | Changement | Pourquoi |
 |---|---|---|
+| 10/12/2026 | Retour à la grille Basique / Plus / Premium (490 / 790 / 1 290 € ou 39 / 69 / 109 €/mois) ; site de l'entreprise Next On The Web (`site-entreprise/`) | Brief du site Next On The Web du 10/12/2026 |
 | 27/11/2026 | 3 styles visuels (éditorial, organique, immersif) au choix dans la config, avec un sélecteur sur les démos ; polices auto-hébergées | Montrer plusieurs aperçus au prospect sans refaire de démo |
 | 12/11/2026 | Base Supabase (Postgres) pour la version en ligne, SQLite gardé en local ; accès protégé par mot de passe | Sur Streamlit Cloud le disque est effacé à chaque redémarrage |
 | 12/11/2026 | Back-office réécrit depuis le prototype prospect-automation, sans NLU, sans modèle d'email Bookline ni clés de l'ancien projet | Coller aux critères du projet et repartir avec ses propres clés |

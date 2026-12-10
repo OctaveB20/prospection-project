@@ -1,4 +1,4 @@
-export type Formule = 'base' | 'plus';
+export type Formule = 'basique' | 'plus' | 'premium';
 
 export interface Image {
   src: string;
